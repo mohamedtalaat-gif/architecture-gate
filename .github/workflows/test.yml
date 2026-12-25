@@ -1,0 +1,57 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: install code-facts at the version that the definitions were written against
+        run: python -m pip install "code-facts @ git+https://github.com/mohamedtalaat-gif/code-facts@1.0.1"
+      - name: tests, with the count of declared against run
+        run: python scripts/check_test_count.py tests --min 531
+      - name: build the wheel and use it in a clean environment
+        run: |
+          python -m pip install build
+          python -m build --wheel --outdir dist
+          python -m venv "$RUNNER_TEMP/clean"
+          "$RUNNER_TEMP/clean/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          gate="$RUNNER_TEMP/clean/bin/architecture-gate"
+          fixtures="$GITHUB_WORKSPACE/tests/fixtures"
+          "$gate" --version
+          status=0
+          "$gate" baseline "$fixtures/projects/clean" --out clean.baseline.json > /dev/null || status=$?
+          test "$status" = 0
+          cmp clean.baseline.json "$fixtures/golden/clean.baseline.json"
+          status=0
+          "$gate" baseline "$fixtures/projects/folders" --out folders.baseline.json > /dev/null || status=$?
+          test "$status" = 0
+          cmp folders.baseline.json "$fixtures/golden/folders.baseline.json"
+          status=0
+          "$gate" check "$fixtures/projects/clean" --baseline clean.baseline.json > /dev/null || status=$?
+          test "$status" = 0
+          status=0
+          "$gate" check "$fixtures/projects/clean_cycle" --baseline clean.baseline.json --out report.json > /dev/null || status=$?
+          test "$status" = 3
+          # the report names the grammar of the Python that read the files, which is the one thing that differs between the interpreters of the matrix
+          sed 's/"grammar":"[0-9.]*"/"grammar":"3.13"/' report.json | cmp - "$fixtures/golden/clean_cycle-against-clean.report.json"
+          status=0
+          "$gate" check "$fixtures/projects/broken" --baseline clean.baseline.json > /dev/null || status=$?
+          test "$status" = 1
+          status=0
+          "$gate" baseline "$fixtures/projects/broken" --out broken.baseline.json > /dev/null 2>&1 || status=$?
+          test "$status" = 2
+          test ! -e broken.baseline.json
+          status=0
+          "$gate" check "$fixtures/projects/clean" --baseline does-not-exist.json > /dev/null 2>&1 || status=$?
+          test "$status" = 2

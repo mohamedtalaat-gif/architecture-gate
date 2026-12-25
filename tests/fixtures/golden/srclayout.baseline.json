@@ -1,0 +1,12 @@
+{
+"content_sha256": "e10f123ae6d87a3f61ecd28e83d4a1202249de6802f264538a79c5cf6adfec77",
+"cycles": [],
+"fan_in": [],
+"fan_out": [],
+"folder_cycles": [],
+"format": "architecture-baseline/1",
+"offenders": [],
+"provenance": {"code_facts_rules_sha256":"1df6e8fe72f86574ad46449acc461f75d2b5f1fd46ac8f1fb12d02aa147292d2","code_facts_version":"1.0.1","input_sha256":"58b03c2bc6b5eca60a34f53129cc32ef0e9903c773acda30ad7709cca50f9d0a","parameters":{"exclude":[],"folder_depth":2,"max_bytes":5000000,"max_complexity":15,"max_fan_in":20,"max_fan_out":20,"source_roots":["src"]},"rules_sha256":"794ebdf28db34c2ce9482e386f14ad38b8ec3607a4583327730dbafec4c1dffc","tool_version":"1.0.0"},
+"summary": {"cycle_edges":0,"cycle_files":0,"cycle_groups":0,"deferred_files":0,"deferred_groups":0,"excess":0,"fan_in_hubs":0,"fan_out_hubs":0,"files":4,"folder_cycle_edges":0,"folder_cycle_folders":0,"folder_cycle_groups":0,"folder_deferred_folders":0,"folder_deferred_groups":0,"functions":3,"module_scope_edges":3,"offenders":0},
+"tool": "architecture-gate"
+}

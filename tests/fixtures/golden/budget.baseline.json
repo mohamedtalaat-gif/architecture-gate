@@ -1,0 +1,19 @@
+{
+"content_sha256": "e41303419e7defc34121e687c8027a7d0e9025c4b9edfc46badb0be68c78ebbd",
+"cycles": [],
+"fan_in": [],
+"fan_out": [],
+"folder_cycles": [],
+"format": "architecture-baseline/1",
+"offenders": [
+ {"complexity":20,"file":"budget/fns.py","nth":1,"qualname":"Holder.method"},
+ {"complexity":21,"file":"budget/fns.py","nth":1,"qualname":"outer.<locals>.inner"},
+ {"complexity":16,"file":"budget/fns.py","nth":1,"qualname":"over_by_one"},
+ {"complexity":16,"file":"budget/fns.py","nth":1,"qualname":"twice"},
+ {"complexity":17,"file":"budget/fns.py","nth":2,"qualname":"twice"},
+ {"complexity":25,"file":"budget/fns.py","nth":1,"qualname":"very_complex"}
+],
+"provenance": {"code_facts_rules_sha256":"1df6e8fe72f86574ad46449acc461f75d2b5f1fd46ac8f1fb12d02aa147292d2","code_facts_version":"1.0.1","input_sha256":"33f2c0216d7640206b25f38f1d2643beccd03a1cd58b184d0ffd9521b6064260","parameters":{"exclude":[],"folder_depth":2,"max_bytes":5000000,"max_complexity":15,"max_fan_in":20,"max_fan_out":20,"source_roots":["."]},"rules_sha256":"794ebdf28db34c2ce9482e386f14ad38b8ec3607a4583327730dbafec4c1dffc","tool_version":"1.0.0"},
+"summary": {"cycle_edges":0,"cycle_files":0,"cycle_groups":0,"deferred_files":0,"deferred_groups":0,"excess":25,"fan_in_hubs":0,"fan_out_hubs":0,"files":2,"folder_cycle_edges":0,"folder_cycle_folders":0,"folder_cycle_groups":0,"folder_deferred_folders":0,"folder_deferred_groups":0,"functions":9,"module_scope_edges":0,"offenders":6},
+"tool": "architecture-gate"
+}

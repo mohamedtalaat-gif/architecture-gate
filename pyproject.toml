@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "architecture-gate"
+version = "1.0.0"
+description = "A gate for continuous integration that fails on a new cycle of imports at module scope, a def over the complexity budget or a file that has become a hub, each against a baseline that is written on purpose, and says incomplete when anything was skipped."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Muhammad Talaat" }]
+keywords = ["architecture", "ci", "static-analysis", "import-cycles", "complexity", "ast", "python", "reproducibility"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+  "code-facts @ git+https://github.com/mohamedtalaat-gif/code-facts@1.0.1",
+]
+
+[project.scripts]
+architecture-gate = "architecture_gate.cli:main"
+
+[tool.setuptools]
+packages = ["architecture_gate"]

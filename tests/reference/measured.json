@@ -1,0 +1,216 @@
+{
+ "budget": {
+  "hub_baseline_seconds": {
+   "3.10": 0.169,
+   "3.12": 0.153,
+   "3.13": 0.183
+  },
+  "hub_bytes": {
+   "3.10": 1075,
+   "3.12": 1075,
+   "3.13": 1075
+  },
+  "hub_check_seconds": {
+   "3.10": 0.177,
+   "3.12": 0.149,
+   "3.13": 0.173
+  },
+  "memory_bytes": {
+   "3.10": 101466112,
+   "3.12": 102596608,
+   "3.13": 104841216
+  },
+  "offenders_baseline_seconds": {
+   "3.10": 1.227,
+   "3.12": 1.22,
+   "3.13": 1.257
+  },
+  "offenders_bytes": {
+   "3.10": 251934,
+   "3.12": 251934,
+   "3.13": 251934
+  },
+  "offenders_bytes_per_row": {
+   "3.10": 63.0,
+   "3.12": 63.0,
+   "3.13": 63.0
+  },
+  "offenders_check_seconds": {
+   "3.10": 1.151,
+   "3.12": 1.659,
+   "3.13": 1.252
+  },
+  "report_bytes": {
+   "3.10": 406394,
+   "3.12": 406394,
+   "3.13": 406394
+  },
+  "report_bytes_per_row": {
+   "3.10": 101.6,
+   "3.12": 101.6,
+   "3.13": 101.6
+  },
+  "report_seconds": {
+   "3.10": 1.408,
+   "3.12": 1.232,
+   "3.13": 1.227
+  },
+  "ring_baseline_seconds": {
+   "3.10": 0.18,
+   "3.12": 0.158,
+   "3.13": 0.184
+  },
+  "ring_bytes": {
+   "3.10": 76830,
+   "3.12": 76830,
+   "3.13": 76830
+  },
+  "ring_bytes_per_row": {
+   "3.10": 25.6,
+   "3.12": 25.6,
+   "3.13": 25.6
+  },
+  "ring_check_seconds": {
+   "3.10": 0.186,
+   "3.12": 0.166,
+   "3.13": 0.212
+  },
+  "stdlib_baseline_seconds": {
+   "3.10": 1.042,
+   "3.12": 1.333,
+   "3.13": 1.512
+  },
+  "stdlib_bytes": {
+   "3.10": 23396,
+   "3.12": 24869,
+   "3.13": 26169
+  },
+  "stdlib_check_seconds": {
+   "3.10": 1.18,
+   "3.12": 1.356,
+   "3.13": 1.54
+  }
+ },
+ "cross_rows": [
+  [
+   "standard library 3.11",
+   "3.10, 3.12, 3.13",
+   374,
+   12122,
+   1834,
+   1546,
+   16,
+   0,
+   269,
+   15,
+   24,
+   0
+  ],
+  [
+   "standard library 3.14",
+   "3.10",
+   416,
+   11948,
+   1989,
+   1607,
+   24,
+   0,
+   262,
+   20,
+   24,
+   0
+  ],
+  [
+   "standard library 3.14",
+   "3.12, 3.13",
+   416,
+   12721,
+   2077,
+   1681,
+   58,
+   0,
+   285,
+   23,
+   24,
+   0
+  ],
+  [
+   "first private tree",
+   "3.10, 3.12, 3.13",
+   58,
+   439,
+   163,
+   95,
+   0,
+   0,
+   15,
+   1,
+   24,
+   0
+  ],
+  [
+   "second private tree",
+   "3.10, 3.12, 3.13",
+   190,
+   1457,
+   678,
+   366,
+   0,
+   2,
+   67,
+   7,
+   24,
+   0
+  ]
+ ],
+ "faults": {
+  "caught": 439,
+  "equivalent": 9,
+  "python": [
+   "3.10",
+   "3.12",
+   "3.13"
+  ],
+  "total": 448
+ },
+ "measured_on": "a Mac with Python 3.10, 3.12 and 3.13, with scripts/measure_budget.py, the best of two runs",
+ "private_trees": {
+  "first": {
+   "cycle_files": 0,
+   "cycle_groups": 0,
+   "files": 58,
+   "folder_cycle_folders": 0,
+   "folder_cycle_groups": 0,
+   "folder_with_deferred_folders": 4,
+   "folder_with_deferred_groups": 1,
+   "injected": {
+    "deferred without a cycle": 12,
+    "found as new": 12,
+    "tried": 24
+   },
+   "with_deferred_files": 3,
+   "with_deferred_groups": 1
+  },
+  "second": {
+   "cycle_files": 0,
+   "cycle_groups": 0,
+   "files": 190,
+   "folder_cycle_folders": 2,
+   "folder_cycle_groups": 1,
+   "folder_with_deferred_folders": 4,
+   "folder_with_deferred_groups": 2,
+   "injected": {
+    "deferred without a cycle": 12,
+    "found as new": 12,
+    "tried": 24
+   },
+   "with_deferred_files": 22,
+   "with_deferred_groups": 3
+  }
+ },
+ "stdlib_files": {
+  "3.10": 356,
+  "3.12": 374,
+  "3.13": 394
+ }
+}
